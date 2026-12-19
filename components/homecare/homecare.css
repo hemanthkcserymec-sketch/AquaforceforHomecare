@@ -1082,9 +1082,9 @@
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
   align-items: center;
-  padding: 64px 80px;
+  padding: 60px 80px;
   width: 1440px;
   max-width: 100%;
 }
@@ -1127,7 +1127,7 @@
 .hc-use-cases-bento {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   align-items: flex-start;
   border-radius: 16px;
   width: 100%;
@@ -1136,14 +1136,14 @@
 .hc-use-cases-featured {
   display: flex;
   gap: 24px;
-  height: 430px;
+  height: 480px;
   align-items: flex-start;
   overflow: hidden;
   width: 100%;
 }
 
 .hc-use-cases-image-col {
-  width: 784px;
+  width: 640px;
   height: 100%;
   border-right: 1px solid #cae7f8;
   border-radius: 12px;
@@ -1228,7 +1228,7 @@
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   align-items: flex-start;
   cursor: pointer;
   background-color: #ffffff;
@@ -1254,7 +1254,7 @@
 .hc-use-case-tab-thumb {
   position: relative;
   width: 100%;
-  height: 94px;
+  height: 112px;
   border-radius: 6px;
   overflow: hidden;
   flex-shrink: 0;
@@ -1867,10 +1867,11 @@
 .hc-final-cta-bg {
   position: absolute;
   left: 0;
-  top: 0;
+  top: -16px;
   width: 1440px;
-  height: 440px;
+  height: 676px;
   object-fit: cover;
+  object-position: right top;
   pointer-events: none;
 }
 
@@ -1879,9 +1880,10 @@
   inset: 0;
   background-image: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.77) 0%,
-    rgba(0, 0, 0, 0.49) 42%,
-    rgba(0, 0, 0, 0.03) 70%,
+    rgba(0, 0, 0, 0.86) 0%,
+    rgba(0, 0, 0, 0.72) 28%,
+    rgba(0, 0, 0, 0.43) 48%,
+    rgba(0, 0, 0, 0) 70%,
     rgba(0, 0, 0, 0) 100%
   );
   pointer-events: none;
@@ -2031,6 +2033,7 @@
   }
   .hc-vacuum-bg-img,
   .hc-final-cta-bg {
+    top: 0;
     width: 100%;
     height: 100%;
   }

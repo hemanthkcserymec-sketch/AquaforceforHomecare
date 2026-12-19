@@ -27,7 +27,7 @@ export function HomeWhySection() {
           >
             <img
               alt="Patio cleaning with AquaForce 1400"
-              src="/homecare-assets/161ed359f8aadf07.png"
+              src="/homecare-assets/9633e6430df80e68.png"
               className="w-full h-full object-cover object-center"
             />
           </ScrollReveal>
@@ -56,10 +56,10 @@ export function HomeWhySection() {
       <div className="hc-why-inner" data-node-id="2106:151">
         <ScrollReveal direction="zoom" delay={0.05} className="hc-why-collage" data-node-id="2106:160">
           <div className="hc-why-primary-img-wrap" data-node-id="2106:161">
-            <img alt="Patio cleaning with AquaForce 1400" src="/homecare-assets/161ed359f8aadf07.png" />
+            <img alt="Patio cleaning with AquaForce 1400" src="/homecare-assets/9633e6430df80e68.png" />
           </div>
           <div className="hc-why-inset-img-wrap" data-node-id="2106:162">
-            <img alt="Driveway cleaning with AquaForce 1400" src="/homecare-assets/296f38c9dd29f1db.png" />
+            <img alt="Indoor rug vacuuming with PROMEC Home Care" src="/homecare-assets/dc5d0e3fed2bdd80.png" />
           </div>
         </ScrollReveal>
 

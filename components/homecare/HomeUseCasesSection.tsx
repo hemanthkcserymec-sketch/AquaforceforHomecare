@@ -43,11 +43,10 @@ export function HomeUseCasesSection() {
             HOME CARE USE CASES
           </span>
           <h2 className="font-montserrat text-[24px] xs:text-[26px] font-bold leading-[1.16] tracking-tight text-[#0f1729] mb-2.5">
-            One Machine. Multiple Ways to Clean.
+            Complete Cleaning, Indoors &amp; Outdoors.
           </h2>
           <p className="font-open-sans text-[13.5px] leading-[1.55] text-[#5b6676] mb-2.5">
-            From everyday home cleaning to outdoor spaces, AquaForce® 1400 makes cleaning more
-            convenient.
+            Clean carpets, floors, upholstery and outdoor spaces with PROMEC Home Care.
           </p>
           <p className="font-open-sans text-[11px] font-medium text-[#64748b] mb-4">
             Swipe to explore all six use cases →
@@ -111,12 +110,11 @@ export function HomeUseCasesSection() {
               </span>
             </div>
             <h2 className="hc-use-cases-title" data-node-id="I2108:680;2108:139">
-              One Machine. Multiple Ways to Clean.
+              Complete Cleaning, Indoors &amp; Outdoors.
             </h2>
           </div>
           <p className="hc-use-cases-subtitle" data-node-id="I2108:680;2108:140">
-            From everyday home cleaning to outdoor spaces, AquaForce® 1400 makes cleaning more
-            convenient.
+            Clean carpets, floors, upholstery and outdoor spaces with PROMEC Home Care.
           </p>
         </ScrollReveal>
 

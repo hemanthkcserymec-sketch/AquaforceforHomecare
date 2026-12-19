@@ -69,7 +69,7 @@ export function HomeVacuumSection() {
         <img
           alt="Vacuum cleaning in contemporary home"
           className="hc-vacuum-bg-img"
-          src="/homecare-assets/76a03af41206c960.png"
+          src="/homecare-assets/3fbac40623d3bbc7.png"
           data-node-id="2178:39"
         />
         <div className="hc-vacuum-scrim" data-node-id="2178:40" />

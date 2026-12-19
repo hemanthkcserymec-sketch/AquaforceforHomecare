@@ -38,7 +38,7 @@ export function HomeLimitsSection() {
         >
           <div className="relative w-full h-[185px] xs:h-[215px] sm:h-[290px] rounded-[14px] xs:rounded-[18px] overflow-hidden shadow-sm">
             <img
-              src="/homecare-assets/202ef09b8a97f83c.png"
+              src="/homecare-assets/d9d1ae93a18806e9.png"
               alt="AquaForce 1400 outdoor cleaning"
               className="w-full h-full object-cover object-center"
             />
@@ -46,8 +46,8 @@ export function HomeLimitsSection() {
 
           <div className="relative w-full h-[185px] xs:h-[215px] sm:h-[290px] rounded-[14px] xs:rounded-[18px] overflow-hidden shadow-sm">
             <img
-              src="/homecare-assets/8e53af6670aeca4d.png"
-              alt="AquaForce 1400 patio cleaning"
+              src="/homecare-assets/ce705f9cb3a2b55e.png"
+              alt="PROMEC Home Care indoor vacuuming"
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -99,7 +99,7 @@ export function HomeLimitsSection() {
           className="md:col-span-4 relative h-full min-h-[340px] overflow-hidden"
         >
           <img
-            src="/homecare-assets/202ef09b8a97f83c.png"
+            src="/homecare-assets/d9d1ae93a18806e9.png"
             alt="AquaForce 1400 outdoor cleaning"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
@@ -169,8 +169,8 @@ export function HomeLimitsSection() {
           className="md:col-span-4 relative h-full min-h-[340px] overflow-hidden"
         >
           <img
-            src="/homecare-assets/8e53af6670aeca4d.png"
-            alt="AquaForce 1400 patio cleaning"
+            src="/homecare-assets/ce705f9cb3a2b55e.png"
+            alt="PROMEC Home Care indoor vacuuming"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
         </ScrollReveal>

@@ -38,10 +38,10 @@ export default function Home() {
         <div className="aquaforce-page" data-node-id="2106:2">
           <HomeWhySection />
           <HomeFeaturesSection />
+          <HomeVacuumSection />
           <HomeLimitsSection />
           <HomeHowItWorksSection />
           <HomeUseCasesSection />
-          <HomeVacuumSection />
           <HomeComparisonSection />
           <HomeTestimonialsSection />
           <HomeFinalCtaSection />

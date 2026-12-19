@@ -9,43 +9,46 @@ export function HomeFinalCtaSection() {
   return (
     <>
       {/* Mobile Layout — Figma Flow 2 (< md) */}
-      <section className="md:hidden relative w-full bg-[#06090f] overflow-hidden">
-        {/* Top Action Photo Framing Subject + Spray Before Fade */}
-        <div className="relative w-full h-[290px] sm:h-[340px] overflow-hidden">
+      <section className="md:hidden relative w-full bg-black overflow-hidden">
+        {/* Top Indoor & Outdoor Split Action Photo Framing Both Subjects & Units */}
+        <div className="relative w-full h-[330px] overflow-hidden">
           <img
-            alt="Home care lifestyle with AquaForce 1400"
-            src="/homecare-assets/88eb11a4b3781643.png"
-            className="w-full h-full object-cover object-[center_20%] pointer-events-none"
+            alt="PROMEC Home Care indoor and outdoor cleaning"
+            src="/homecare-assets/64bfa1d332a691a8.png"
+            className="w-full h-full object-cover object-right pointer-events-none"
           />
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(180deg, rgba(6, 9, 15, 0) 40%, rgba(6, 9, 15, 0.72) 78%, #06090f 100%)",
+                "linear-gradient(0deg, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0.64) 13%, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, 0) 100%)",
             }}
           />
         </div>
 
-        {/* Lower Dark CTA Block Matching Flow 2 */}
+        {/* Lower Dark CTA Block Matching Figma 2108:1039 */}
         <ScrollReveal
           direction="up"
           margin="0px"
-          className="relative z-10 max-w-[520px] mx-auto px-5 -mt-6 pb-10 flex flex-col items-start text-left w-full"
+          className="relative z-10 max-w-[520px] mx-auto px-5 pt-2 pb-8 flex flex-col items-start text-left w-full"
         >
-          <h2 className="font-montserrat font-bold text-white text-[26px] xs:text-[28px] leading-[1.14] tracking-tight mb-2.5">
-            Make Home Cleaning Easier.
+          <h2 className="font-montserrat font-bold text-white text-[28px] leading-[1.14] tracking-tight mb-2.5">
+            A Cleaner Home,
+            <br />
+            Inside and Out.
           </h2>
-          <p className="font-open-sans text-white/85 text-[13.5px] leading-[1.5] mb-5 max-w-[330px]">
-            From balconies to driveways, enjoy cordless cleaning with AquaForce® 1400.
+          <p className="font-open-sans text-white/90 text-[15px] leading-[1.45] mb-4 max-w-[350px]">
+            From floors and upholstery to driveways and balconies, make everyday cleaning easier with
+            PROMEC Home Care.
           </p>
           <button
             type="button"
             onClick={openModal}
-            className="w-full bg-white hover:bg-slate-100 active:scale-[0.98] text-[#0052ff] font-montserrat font-bold text-[13px] tracking-wide uppercase py-3.5 px-5 rounded-[6px] shadow-lg transition-all cursor-pointer text-center"
+            className="w-full h-[44px] bg-white hover:bg-slate-100 active:scale-[0.98] text-[#094da1] font-montserrat font-bold text-[13px] tracking-wide uppercase px-5 rounded-[6px] shadow-lg transition-all cursor-pointer flex items-center justify-center"
           >
-            BUY AQUAFORCE® 1400
+            BUY NOW
           </button>
-          <p className="font-open-sans text-white/80 text-[10px] font-semibold tracking-[0.06em] uppercase mt-3">
+          <p className="font-open-sans text-white/90 text-[11px] font-semibold tracking-[0.04em] uppercase mt-3">
             {"NO COST EMI   /   COD AVAILABLE"}
           </p>
         </ScrollReveal>
@@ -56,9 +59,9 @@ export function HomeFinalCtaSection() {
         <div className="hc-final-cta-wrap">
       <section className="hc-final-cta-section" data-node-id="2106:494">
         <img
-          alt="Home care lifestyle with AquaForce 1400"
+          alt="PROMEC Home Care indoor and outdoor cleaning"
           className="hc-final-cta-bg"
-          src="/homecare-assets/04c0df4385f35b26.png"
+          src="/homecare-assets/2e8fa1cf2048e165.png"
           data-node-id="2106:621"
         />
         <div className="hc-final-cta-scrim" data-node-id="2119:79" />
@@ -66,10 +69,13 @@ export function HomeFinalCtaSection() {
         <ScrollReveal direction="zoom" duration={0.65} className="hc-final-cta-card" data-node-id="2106:495">
           <div className="hc-final-cta-headline-block" data-node-id="2106:497">
             <h2 className="hc-final-cta-title" data-node-id="2106:498">
-              Make Home Cleaning Easier.
+              A Cleaner Home,
+              <br />
+              Inside and Out.
             </h2>
             <p className="hc-final-cta-desc" data-node-id="2106:499">
-              From balconies to driveways, enjoy cordless cleaning with AquaForce® 1400.
+              From floors and upholstery to driveways and balconies, make everyday cleaning easier
+              with PROMEC Home Care.
             </p>
             <button
               type="button"
@@ -77,9 +83,9 @@ export function HomeFinalCtaSection() {
               onClick={openModal}
               data-node-id="2106:500"
             >
-              <span data-node-id="2106:501">BUY AQUAFORCE® 1400</span>
+              <span data-node-id="2106:501">BUY NOW</span>
               <div className="hc-final-cta-arrow" data-node-id="2106:502">
-                <img alt="" src="/homecare-assets/a92b4d40ec672010.svg" />
+                <img alt="" src="/homecare-assets/0a4296ca7ed501d5.svg" />
               </div>
             </button>
             <p className="hc-final-cta-emi" data-node-id="2106:648">
