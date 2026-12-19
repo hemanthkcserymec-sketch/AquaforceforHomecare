@@ -498,23 +498,29 @@ export function HomeHeroSection() {
             {/* Mobile Content Overlay */}
             <div className="sm:hidden relative z-10 w-full h-full flex flex-col justify-end pointer-events-none">
               <div className="w-full bg-gradient-to-t from-slate-950 via-slate-950/85 via-55% to-transparent pt-10 pb-7 px-4 xs:px-5 pointer-events-auto">
-                <p className="text-white/95 font-open-sans text-[10px] font-bold tracking-[0.18em] uppercase mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
-                  {slide.kickerTop}
-                </p>
-                {slide.kickerSub && (
-                  <p className="text-white/80 font-open-sans text-[9.5px] font-semibold tracking-[0.16em] uppercase mb-1 drop-shadow">
-                    {slide.kickerSub}
+                {slide.kickerSub ? (
+                  <>
+                    <p className="text-white/90 font-open-sans text-[10px] font-semibold tracking-[0.08em] uppercase mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+                      {slide.kickerTop}
+                    </p>
+                    <p className="text-white font-open-sans text-[12px] font-bold tracking-[0.05em] uppercase mb-1.5 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+                      {slide.kickerSub}
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-white font-open-sans text-[12px] font-bold tracking-[0.05em] uppercase mb-1.5 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+                    {slide.kickerTop}
                   </p>
                 )}
 
-                <h2 className="font-montserrat text-[1.4rem] xs:text-[1.6rem] leading-[0.98] tracking-tight uppercase drop-shadow-[0_3px_12px_rgba(0,0,0,1)]">
+                <h2 className="font-montserrat text-[1.35rem] xs:text-[1.55rem] leading-[1.03] tracking-tight uppercase drop-shadow-[0_3px_12px_rgba(0,0,0,1)]">
                   <span className="block font-montserrat font-black text-white">
                     {slide.headingLines[0]}
                   </span>
                   <span className="block font-montserrat font-black text-white">
                     {slide.headingLines[1]}
                   </span>
-                  <span className="block font-montserrat font-bold text-white/90">
+                  <span className="block font-montserrat font-semibold text-white/80">
                     {slide.headingLines[2]}
                   </span>
                 </h2>
@@ -569,29 +575,35 @@ export function HomeHeroSection() {
 
             {/* Desktop Content Overlay */}
             <div className="hidden sm:flex relative z-10 w-full px-6 sm:px-12 lg:px-16 xl:px-20 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 h-full flex-col justify-center">
-              <div className="w-full max-w-[680px]">
-                <p className="text-white/95 font-open-sans text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-                  {slide.kickerTop}
-                </p>
-                {slide.kickerSub && (
-                  <p className="text-white/85 font-open-sans text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-                    {slide.kickerSub}
+              <div className="w-full max-w-[740px]">
+                {slide.kickerSub ? (
+                  <>
+                    <p className="text-white/90 font-open-sans text-xs sm:text-[13.5px] font-semibold tracking-[0.06em] uppercase mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                      {slide.kickerTop}
+                    </p>
+                    <p className="text-white font-open-sans text-[15px] sm:text-[18px] lg:text-[20px] font-bold tracking-[0.04em] uppercase mb-3 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                      {slide.kickerSub}
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-white font-open-sans text-[15px] sm:text-[18px] lg:text-[20px] font-bold tracking-[0.04em] uppercase mb-3 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                    {slide.kickerTop}
                   </p>
                 )}
 
-                <h2 className="font-montserrat text-4xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[72px] leading-[0.97] tracking-tight uppercase drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-                  <span className="block font-montserrat font-black text-white">
+                <h2 className="font-montserrat text-3xl sm:text-4xl md:text-[42px] lg:text-[48px] xl:text-[52px] leading-[1.03] tracking-[-0.015em] uppercase drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                  <span className="block font-montserrat font-black text-white lg:whitespace-nowrap">
                     {slide.headingLines[0]}
                   </span>
-                  <span className="block font-montserrat font-black text-white">
+                  <span className="block font-montserrat font-black text-white lg:whitespace-nowrap">
                     {slide.headingLines[1]}
                   </span>
-                  <span className="block font-montserrat font-bold text-white/90">
+                  <span className="block font-montserrat font-semibold text-white/75 lg:whitespace-nowrap">
                     {slide.headingLines[2]}
                   </span>
                 </h2>
 
-                <p className="font-open-sans text-white mt-4 sm:mt-5 max-w-[500px] text-[14px] sm:text-[15.5px] leading-relaxed font-normal drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                <p className="font-open-sans text-white/90 mt-3.5 sm:mt-4 max-w-[550px] text-[14.5px] sm:text-[16.5px] lg:text-[17.5px] leading-[1.48] font-normal drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
                   {slide.desktopDescription}
                 </p>
 
