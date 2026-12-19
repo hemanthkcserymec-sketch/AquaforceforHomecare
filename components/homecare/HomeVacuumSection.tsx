@@ -11,7 +11,7 @@ export function HomeVacuumSection() {
       {/* Mobile Layout — Figma Flow 2 (< md) */}
       <section className="md:hidden bg-black w-full overflow-hidden">
         {/* Top Edge-to-Edge Living Room Photo Framing Entire Vacuum & Nozzle */}
-        <div className="relative w-full aspect-[16/10.5] sm:aspect-[16/9] overflow-hidden">
+        <div className="relative w-full h-[240px] sm:h-[270px] overflow-hidden">
           <img
             alt="Vacuum cleaning in contemporary home"
             src="/homecare-assets/76a03af41206c960.png"
@@ -27,9 +27,9 @@ export function HomeVacuumSection() {
         </div>
 
         {/* Heading + 2x3 Icon Grid */}
-        <div className="max-w-[520px] mx-auto px-5 pt-2 pb-12">
-          <ScrollReveal direction="up" margin="0px" className="flex flex-col items-start text-left mb-8">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full border border-white/25 font-open-sans text-[9.5px] font-bold tracking-[0.14em] uppercase text-white/90 mb-3.5">
+        <div className="max-w-[520px] mx-auto px-5 pt-1 pb-9">
+          <ScrollReveal direction="up" margin="0px" className="flex flex-col items-start text-left mb-5">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full border border-white/25 font-open-sans text-[9.5px] font-bold tracking-[0.14em] uppercase text-white/90 mb-3">
               VACUUM CLEANING
             </span>
             <h2 className="font-montserrat font-medium text-white text-[23px] xs:text-[25px] leading-[1.2] tracking-tight">
@@ -38,7 +38,7 @@ export function HomeVacuumSection() {
           </ScrollReveal>
 
           <ScrollRevealStagger
-            className="grid grid-cols-2 gap-x-4 gap-y-8"
+            className="grid grid-cols-2 gap-x-4 gap-y-5"
             staggerDelay={0.05}
             margin="0px"
           >
