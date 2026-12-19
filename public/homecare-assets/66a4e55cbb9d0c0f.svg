@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Chevron down">
+<g id="Filled caret" clip-path="url(#clip0_0_92)">
+<path id="Vector" d="M2 5.5H10L6 10.5L2 5.5Z" fill="#E4E4E7"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_92">
+<rect width="8" height="5" fill="white" transform="translate(2 5.5)"/>
+</clipPath>
+</defs>
+</svg>

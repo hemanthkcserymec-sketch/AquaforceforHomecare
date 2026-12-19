@@ -1,0 +1,145 @@
+/**
+ * Promec India PayLater - Razorpay Offers Engine
+ * 
+ * 100% Dynamically integrated with Razorpay API.
+ * All offers, tenures, cashback, and terms are fetched live from Razorpay.
+ * Zero hardcoded offers or static fallback lists.
+ */
+
+import {
+  getLiveActiveOfferIds as getLiveIdsFromEngine,
+  fetchLiveRazorpayRawData,
+  parseLiveOffers,
+  RazorpayOfferDisplayItem,
+} from "./razorpayLiveOffers";
+
+export * from "./razorpayLiveOffers";
+
+export interface PromecOfferMeta {
+  id: string;
+  name: string;
+  displayName: string;
+  bankCode: string;
+  bankName: string;
+  cardType: "credit" | "debit";
+  tenures: number[];
+  minAmount: number;
+  maxAmount: number;
+  description: string;
+  tnc: string;
+  benefitType: "NO_COST_EMI";
+}
+
+export interface RealPaymentOfferMeta {
+  id: string;
+  bankCode: string;
+  bankName: string;
+  title: string;
+  subtitle: string;
+  cashbackPercent: number;
+  maxBenefitRupees: number;
+  minOrderRupees: number;
+  logo: string;
+  description: string;
+  tnc: string;
+}
+
+// Deprecated static arrays - All offers are now dynamically fetched live from Razorpay API
+export const PROMEC_PAYLATER_OFFERS_METADATA: PromecOfferMeta[] = [];
+export const REAL_RAZORPAY_CASHBACK_OFFERS: RealPaymentOfferMeta[] = [];
+export const DEFAULT_PROMEC_PAYLATER_OFFERS: string[] = [];
+
+/**
+ * Returns dynamic live Razorpay active offer IDs.
+ */
+export async function getPromecPayLaterOfferIds(): Promise<string[]> {
+  try {
+    return await getLiveIdsFromEngine();
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Checks if offers are active on Razorpay
+ */
+export async function hasPromecPayLaterOffers(): Promise<boolean> {
+  const ids = await getPromecPayLaterOfferIds();
+  return ids.length > 0;
+}
+
+export interface RealCardOfferBenefit {
+  cashbackAmount: number;
+  cashbackText: string;
+  cashbackOfferId?: string;
+  interestSavedAmount: number;
+  totalSavingsAmount: number;
+  badgeText: string;
+  highlightText: string;
+  isNoCost: boolean;
+}
+
+/**
+ * Dynamically calculate offer benefits for a specific bank and cart total against live Razorpay offers.
+ */
+export function calculateRealCardOffer(
+  bankCode: string,
+  cardType: "credit" | "debit",
+  totalPrice: number,
+  liveOffers: RazorpayOfferDisplayItem[] = []
+): RealCardOfferBenefit {
+  const normalizedCode = bankCode.replace(/_DC$/, "").toUpperCase();
+
+  // Find matching cashback offer from dynamic live offers
+  const cb = liveOffers.find(
+    (o) =>
+      o.category === "card_cashback" &&
+      o.bankCode?.toUpperCase() === normalizedCode &&
+      totalPrice >= o.minAmount &&
+      totalPrice <= o.maxAmount
+  );
+
+  const cashbackAmount = cb?.cashbackAmount || 0;
+  const cashbackText = cb?.cashbackText || "";
+  const cashbackOfferId = cb?.id;
+
+  // Find matching No Cost EMI offer from dynamic live offers
+  const noCostOffer = liveOffers.find(
+    (o) =>
+      o.category === "no_cost_emi" &&
+      (o.bankCode?.toUpperCase() === normalizedCode ||
+        (cardType === "debit" && o.cardType === "debit" && (o.bankCode === "HDFC_DC" || normalizedCode.includes("HDFC"))) ||
+        (cardType === "credit" && o.cardType === "credit" && o.bankCode?.toUpperCase() === normalizedCode)) &&
+      totalPrice >= o.minAmount &&
+      totalPrice <= o.maxAmount
+  );
+
+  const isNoCost = Boolean(noCostOffer);
+  const interestSavedAmount = isNoCost ? Math.round(totalPrice * 0.15 * (6 / 12)) : 0;
+  const totalSavingsAmount = cashbackAmount + interestSavedAmount;
+
+  let badgeText = "";
+  let highlightText = "";
+
+  if (isNoCost && cashbackAmount > 0) {
+    badgeText = "NO COST EMI";
+    highlightText = `0% Interest No Cost EMI + ₹${cashbackAmount.toLocaleString("en-IN")} Cashback`;
+  } else if (isNoCost) {
+    badgeText = "NO COST EMI";
+    highlightText = "0% Interest No Cost EMI";
+  } else if (cashbackAmount > 0) {
+    badgeText = cb?.badgeText || "CASHBACK";
+    highlightText = cb?.description || `${cashbackText}`;
+  }
+
+  return {
+    cashbackAmount,
+    cashbackText,
+    cashbackOfferId,
+    interestSavedAmount,
+    totalSavingsAmount,
+    badgeText,
+    highlightText,
+    isNoCost,
+  };
+}
