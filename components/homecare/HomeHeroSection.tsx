@@ -10,7 +10,45 @@ import EmiCodBadges from "@/components/EmiCodBadges";
 import EmiCalculatorModal from "@/components/EmiCalculatorModal";
 import { STATS_ITEMS } from "./homecareData";
 
-const TOTAL_SLIDES = 2;
+const TOTAL_SLIDES = 4;
+
+interface ExtraHeroSlide {
+  slideIndex: 2 | 3;
+  imageSrc: string;
+  imageAlt: string;
+  mobileObjPos: string;
+  kickerTop: string;
+  kickerSub?: string;
+  headingLines: [string, string, string];
+  desktopDescription: string;
+  mobileDescription: string;
+}
+
+const EXTRA_HERO_SLIDES: ExtraHeroSlide[] = [
+  {
+    slideIndex: 2,
+    imageSrc: "/images/Hero%20section%20Images/AQUAFORCE%20Pressure%20Washer%20Patio%20Cleaning.png",
+    imageAlt: "AquaForce 1400 PSI TECH Patio and Outdoor Cleaning",
+    mobileObjPos: "object-[72%_center]",
+    kickerTop: "AQUAFORCE 1400 PSI TECH",
+    kickerSub: "POWERFUL. PORTABLE. VERSATILE.",
+    headingLines: ["COMPLETE", "OUTDOOR CLEANING", "FOR YOUR HOME."],
+    desktopDescription:
+      "Remove dirt, dust and tough stains from driveways, patios, walls and more with AquaForce 1400 PSI TECH.",
+    mobileDescription: "Cordless high-pressure cleaning for driveways, patios and walls.",
+  },
+  {
+    slideIndex: 3,
+    imageSrc: "/images/Hero%20section%20Images/Photorealistic%20Living%20Room%20Vacuum%20Cleaning.png",
+    imageAlt: "PROMEC Home Care Living Room Vacuum Cleaning",
+    mobileObjPos: "object-[68%_center]",
+    kickerTop: "HOME CARE SOLUTION",
+    headingLines: ["POWERFUL", "VACUUM CLEANING", "FOR A HEALTHIER HOME."],
+    desktopDescription:
+      "Effortlessly clean floors, carpets and everyday messes with a high-performance vacuum built for Indian homes.",
+    mobileDescription: "High-performance vacuum cleaning for floors, carpets and everyday messes.",
+  },
+];
 
 export function HomeHeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -416,33 +454,213 @@ export function HomeHeroSection() {
         </div>
 
         {/* ========================================================= */}
-        {/* Carousel Controls: Navigation Indicators (2 Slides) */}
+        {/* SLIDES 3 & 4: Patio Pressure Washing & Living Room Vacuum */}
+        {/* ========================================================= */}
+        {EXTRA_HERO_SLIDES.map((slide) => (
+          <div
+            key={slide.slideIndex}
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              currentSlide === slide.slideIndex
+                ? "opacity-100 z-10 pointer-events-auto"
+                : "opacity-0 z-0 pointer-events-none"
+            }`}
+          >
+            {/* Mobile Background Image */}
+            <div className="sm:hidden absolute inset-0 z-0">
+              {(mountedSlides.includes(slide.slideIndex) || currentSlide === slide.slideIndex) && (
+                <Image
+                  src={slide.imageSrc}
+                  alt={slide.imageAlt}
+                  fill
+                  quality={82}
+                  sizes="100vw"
+                  className={`object-cover ${slide.mobileObjPos}`}
+                />
+              )}
+            </div>
+
+            {/* Desktop Background Image */}
+            <div className="hidden sm:block absolute inset-0 z-0">
+              {(mountedSlides.includes(slide.slideIndex) || currentSlide === slide.slideIndex) && (
+                <Image
+                  src={slide.imageSrc}
+                  alt={slide.imageAlt}
+                  fill
+                  quality={82}
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+              )}
+              <div className="absolute inset-y-0 left-0 w-full sm:w-[75%] lg:w-[62%] bg-gradient-to-r from-slate-950/90 via-slate-950/65 via-60% to-transparent pointer-events-none" />
+              <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-slate-950/70 via-slate-950/20 to-transparent pointer-events-none" />
+            </div>
+
+            {/* Mobile Content Overlay */}
+            <div className="sm:hidden relative z-10 w-full h-full flex flex-col justify-end pointer-events-none">
+              <div className="w-full bg-gradient-to-t from-slate-950 via-slate-950/85 via-55% to-transparent pt-10 pb-7 px-4 xs:px-5 pointer-events-auto">
+                <p className="text-white/95 font-open-sans text-[10px] font-bold tracking-[0.18em] uppercase mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+                  {slide.kickerTop}
+                </p>
+                {slide.kickerSub && (
+                  <p className="text-white/80 font-open-sans text-[9.5px] font-semibold tracking-[0.16em] uppercase mb-1 drop-shadow">
+                    {slide.kickerSub}
+                  </p>
+                )}
+
+                <h2 className="font-montserrat text-[1.4rem] xs:text-[1.6rem] leading-[0.98] tracking-tight uppercase drop-shadow-[0_3px_12px_rgba(0,0,0,1)]">
+                  <span className="block font-montserrat font-black text-white">
+                    {slide.headingLines[0]}
+                  </span>
+                  <span className="block font-montserrat font-black text-white">
+                    {slide.headingLines[1]}
+                  </span>
+                  <span className="block font-montserrat font-bold text-white/90">
+                    {slide.headingLines[2]}
+                  </span>
+                </h2>
+
+                <p className="font-open-sans text-white/95 font-medium text-[11.5px] xs:text-[12px] leading-snug mt-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">
+                  {slide.mobileDescription}
+                </p>
+
+                <div className="mt-2 flex items-center gap-2">
+                  <div className="flex items-baseline gap-1.5 font-open-sans">
+                    <span className="text-white text-xl xs:text-2xl font-black tracking-tight drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">
+                      ₹43,993
+                    </span>
+                    <span className="text-white/75 line-through text-xs font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+                      ₹59,450
+                    </span>
+                  </div>
+                  <span className="inline-block bg-[#18c49e] font-open-sans text-slate-950 text-[9.5px] font-black px-2 py-0.5 rounded-xs uppercase tracking-wider shadow-md">
+                    26% OFF
+                  </span>
+                </div>
+
+                <div className="mt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setEmiOpen(true)}
+                    className="cursor-pointer text-left"
+                  >
+                    <EmiCodBadges />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 mt-3 mb-4 w-full">
+                  <button
+                    type="button"
+                    onClick={openModal}
+                    className="w-full inline-flex items-center justify-center gap-1.5 bg-[#0066cc] active:bg-[#0052b3] text-white font-montserrat text-[11.5px] font-black tracking-wider uppercase py-2.5 rounded-[6px] shadow-lg shadow-blue-600/40 transition-all active:scale-[0.98] cursor-pointer"
+                  >
+                    <span>BUY NOW</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openBulkModal({ category: "Home Care" })}
+                    className="w-full inline-flex items-center justify-center border border-white/70 bg-black/40 backdrop-blur-xs active:border-white text-white active:bg-white/15 font-open-sans text-[10px] xs:text-[11px] font-bold tracking-tight xs:tracking-normal uppercase py-2.5 px-1 rounded-[6px] transition-all active:scale-[0.98] drop-shadow text-center cursor-pointer whitespace-nowrap"
+                  >
+                    INQUIRE NOW
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Desktop Content Overlay */}
+            <div className="hidden sm:flex relative z-10 w-full px-6 sm:px-12 lg:px-16 xl:px-20 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 h-full flex-col justify-center">
+              <div className="w-full max-w-[680px]">
+                <p className="text-white/95 font-open-sans text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                  {slide.kickerTop}
+                </p>
+                {slide.kickerSub && (
+                  <p className="text-white/85 font-open-sans text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                    {slide.kickerSub}
+                  </p>
+                )}
+
+                <h2 className="font-montserrat text-4xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[72px] leading-[0.97] tracking-tight uppercase drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+                  <span className="block font-montserrat font-black text-white">
+                    {slide.headingLines[0]}
+                  </span>
+                  <span className="block font-montserrat font-black text-white">
+                    {slide.headingLines[1]}
+                  </span>
+                  <span className="block font-montserrat font-bold text-white/90">
+                    {slide.headingLines[2]}
+                  </span>
+                </h2>
+
+                <p className="font-open-sans text-white mt-4 sm:mt-5 max-w-[500px] text-[14px] sm:text-[15.5px] leading-relaxed font-normal drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                  {slide.desktopDescription}
+                </p>
+
+                <div className="flex items-center gap-3 sm:gap-4 mt-5 sm:mt-6 font-open-sans">
+                  <span className="text-white/70 line-through text-sm sm:text-base font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                    ₹59,450
+                  </span>
+                  <span className="text-white text-2xl sm:text-3xl font-black tracking-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                    ₹43,993
+                  </span>
+                  <span className="bg-[#18c49e] text-slate-950 text-xs font-black px-3.5 py-1 rounded-full uppercase tracking-wider shadow">
+                    26% OFF
+                  </span>
+                </div>
+
+                <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setEmiOpen(true)}
+                    className="cursor-pointer transition-transform hover:scale-[1.02]"
+                    title="View No-Cost EMI Plans"
+                  >
+                    <EmiCodBadges />
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6 sm:mt-7">
+                  <button
+                    type="button"
+                    onClick={openModal}
+                    className="inline-flex items-center gap-2 bg-[#0066cc] hover:bg-[#0052b3] text-white font-montserrat text-xs sm:text-sm font-black tracking-wider uppercase px-6 sm:px-7 py-3.5 rounded-[4px] shadow-xl shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  >
+                    <span>BUY NOW</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openBulkModal({ category: "Home Care" })}
+                    className="inline-flex items-center border border-white/60 hover:border-white text-white hover:bg-white/15 bg-black/20 backdrop-blur-xs font-open-sans text-xs sm:text-sm font-black tracking-wider uppercase px-6 sm:px-7 py-3.5 rounded-[4px] transition-all active:scale-[0.98] drop-shadow cursor-pointer"
+                  >
+                    INQUIRE NOW
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {/* ========================================================= */}
+        {/* Carousel Controls: Navigation Indicators (4 Slides) */}
         {/* ========================================================= */}
         <div className="absolute bottom-1 sm:bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 sm:gap-2">
-          <button
-            type="button"
-            onClick={() => setCurrentSlide(0)}
-            className="p-1.5 cursor-pointer focus:outline-none"
-            aria-label="Go to Slide 1"
-          >
-            <div
-              className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 ${
-                currentSlide === 0 ? "w-7 sm:w-8 bg-white" : "w-1.5 sm:w-2 bg-white/40 hover:bg-white/70"
-              }`}
-            />
-          </button>
-          <button
-            type="button"
-            onClick={() => setCurrentSlide(1)}
-            className="p-1.5 cursor-pointer focus:outline-none"
-            aria-label="Go to Slide 2"
-          >
-            <div
-              className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 ${
-                currentSlide === 1 ? "w-7 sm:w-8 bg-white" : "w-1.5 sm:w-2 bg-white/40 hover:bg-white/70"
-              }`}
-            />
-          </button>
+          {[0, 1, 2, 3].map((idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setCurrentSlide(idx)}
+              className="p-1.5 cursor-pointer focus:outline-none"
+              aria-label={`Go to Slide ${idx + 1}`}
+            >
+              <div
+                className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 ${
+                  currentSlide === idx
+                    ? "w-7 sm:w-8 bg-white"
+                    : "w-1.5 sm:w-2 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            </button>
+          ))}
         </div>
       </section>
 
